@@ -13,7 +13,7 @@ window.FDC_DATA = {
     "subtitle": "白馬・琵琶湖・北海道　三條路線",
     "photo": "hero-alps-winter.jpg",
     "photoLabel": "主視覺：雪景 + 親子照片",
-    "intro": "為您整理白馬、琵琶湖、北海道三條冬季親子路線，方便比較後再一起排日程。"
+    "intro": "為您整理三條冬季親子路線：白馬和北海道適合滑雪，琵琶湖則是不滑雪、放慢步調，方便比較後再一起排日程。"
   },
   "needs": [
     {
@@ -49,7 +49,7 @@ window.FDC_DATA = {
         "label": "進出",
         "values": [
           "東京進出，​新幹線到長野再包車",
-          "關西進出，​全程包車",
+          "關西進出，全程包車",
           "新千歲進出，​全程包車"
         ]
       },
@@ -57,7 +57,7 @@ window.FDC_DATA = {
         "label": "住宿",
         "values": [
           "東京＋​THE ALPS",
-          "京都＋​雄琴溫泉",
+          "京都＋湖畔包棟",
           "札幌＋​Tomamu 或二世谷"
         ]
       },
@@ -65,7 +65,7 @@ window.FDC_DATA = {
         "label": "托兒",
         "values": [
           "飯店內有",
-          "沒有",
+          "不滑雪，全家一起",
           "Tomamu 飯店內有，​二世谷​在隔壁"
         ]
       },
@@ -73,7 +73,7 @@ window.FDC_DATA = {
         "label": "雪場",
         "values": [
           "飯店旁，​滑進滑出",
-          "和飯店分開，​要包車",
+          "這條不安排滑雪",
           "都在雪場旁"
         ]
       },
@@ -81,7 +81,7 @@ window.FDC_DATA = {
         "label": "兩歲能玩",
         "values": [
           "溫水泳池、​玩雪區",
-          "La Collina、​玩雪區",
+          "La Collina、八幡堀",
           "冰之村、​白色戀人​公園"
         ]
       },
@@ -89,7 +89,7 @@ window.FDC_DATA = {
         "label": "劣勢",
         "values": [
           "轉乘多、​周邊餐廳少",
-          "沒托兒、​雪況不穩",
+          "這條不能滑雪",
           "移動遠、​很冷、​托兒要早訂"
         ]
       }
@@ -206,7 +206,7 @@ window.FDC_DATA = {
       "tab": "琵琶湖",
       "code": "ROUTE 02",
       "name": "琵琶湖路線",
-      "intro": "住京都和湖畔溫泉，吃得好、移動近，適合以輕鬆玩雪為主。",
+      "intro": "不滑雪、放慢步調。兩歲的孩子比較不累，大人也能好好吃飯、喝一杯。",
       "sections": [
         {
           "type": "text",
@@ -245,45 +245,18 @@ window.FDC_DATA = {
           "title": "湖畔住宿",
           "items": [
             {
-              "name": "雄琴溫泉 琵琶湖花街道",
-              "description": "有嬰兒備品、包場溫泉和兒童餐，晚餐吃得到近江牛和湖魚。",
-              "map": "https://maps.app.goo.gl/p953b6UMkBj4zapq6",
-              "photo": "hanakaido.jpg",
+              "name": "ENINARU 琵琶湖畔包棟別墅",
+              "description": "湖畔的包棟別墅，一天只接兩組，每個房間都看得到琵琶湖。WEST 棟有兒童遊戲室，冬天可以加點主廚監修的火鍋晚餐。",
+              "map": "https://maps.app.goo.gl/2SoE4Ad2HVPa3yRv6",
+              "photo": "eninaru.jpg",
               "photoLabel": "飯店照片"
             },
             {
-              "name": "琵琶湖大塚湖畔飯店",
-              "description": "湖畔飯店，離琵琶湖山谷滑雪場最近。",
-              "map": "https://maps.app.goo.gl/cikhB79aoGs1iCAH8",
-              "photo": "biwa-lake-otsuka.jpg",
+              "name": "福田屋 琵琶湖畔百年旅籠",
+              "description": "百年老旅籠整修的包棟民宿，一天只接一組，推開後門就是琵琶湖。晚餐是主人用湖魚、近江牛和在地蔬菜做的套餐，可以配合家人的口味調整。",
+              "map": "https://maps.app.goo.gl/r6sH9zxQZbfNZR7i7",
+              "photo": "fukudaya.jpg",
               "photoLabel": "飯店照片"
-            },
-            {
-              "name": "琵琶湖萬豪飯店",
-              "description": "有湖景和室，部分房間有房內溫泉。",
-              "map": "https://maps.app.goo.gl/98GN33LtdnzJNrm39",
-              "photo": "biwako-marriott.jpg",
-              "photoLabel": "飯店照片"
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "title": "雪場",
-          "items": [
-            {
-              "name": "琵琶湖山谷滑雪場",
-              "description": "山頂可以看整片琵琶湖，纜車站前有免費玩雪區。",
-              "map": "https://maps.app.goo.gl/nuFwFGR73DWfkWaM9",
-              "photo": "biwako-valley.jpg",
-              "photoLabel": "雪場照片"
-            },
-            {
-              "name": "箱館山滑雪場",
-              "description": "坡道寬，適合輕鬆滑，有玩雪區。",
-              "map": "https://maps.app.goo.gl/McLAwAgBtQK2yxNeA",
-              "photo": "hakodateyama.jpg",
-              "photoLabel": "雪場照片"
             }
           ]
         },
@@ -313,11 +286,6 @@ window.FDC_DATA = {
               "photoLabel": "景點照片"
             }
           ]
-        },
-        {
-          "type": "notes",
-          "title": "需要留意",
-          "body": "雪場和飯店分開，每天要包車來回。\n雪場沒有托兒，大人想滑要輪流。\n雪況比較不穩，建議一月到二月中去。"
         }
       ]
     },

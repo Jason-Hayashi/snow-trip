@@ -269,25 +269,72 @@
       .join("");
   }
 
+  function formatCompareValue(v) {
+    var s = String(v || "").replace(/\u200b/g, "").trim();
+    if (!s) return "";
+    var chunks = [];
+    var cur = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      cur += ch;
+      if (ch === "，" || ch === "、" || ch === "＋") {
+        chunks.push(cur);
+        cur = "";
+      }
+    }
+    if (cur) chunks.push(cur);
+    var extra = [
+      ["新幹線到長野", "再包車"],
+      ["白色戀人", "公園"],
+      ["二世谷", "在隔壁"],
+      ["Tomamu ", "或二世谷"]
+    ];
+    var lines = [];
+    chunks.forEach(function (chunk) {
+      var t = chunk.trim();
+      if (!t) return;
+      var split = false;
+      extra.forEach(function (pair) {
+        if (split) return;
+        var needle = pair[0] + pair[1];
+        var k = t.indexOf(needle);
+        if (k === -1) return;
+        if (k > 0) lines.push(t.slice(0, k));
+        lines.push(pair[0]);
+        lines.push(pair[1]);
+        if (k + needle.length < t.length) lines.push(t.slice(k + needle.length));
+        split = true;
+      });
+      if (!split) lines.push(t);
+    });
+    return lines.map(esc).join("<br>");
+  }
+
   function renderCompare(compare) {
     const cols = compare.columns || [];
-    let html = '<div class="compare-table" role="table">';
-    html += '<div class="cell head" role="columnheader"></div>';
-    cols.forEach(function (c) {
-      html += '<div class="cell head" role="columnheader">' + esc(c) + "</div>";
+    let html = '<table class="compare-table">';
+    html += '<colgroup><col class="col-label">';
+    cols.forEach(function () {
+      html += '<col class="col-route">';
     });
+    html += "</colgroup><thead><tr>";
+    html += '<th scope="col"></th>';
+    cols.forEach(function (c) {
+      html += '<th scope="col">' + esc(c) + "</th>";
+    });
+    html += "</tr></thead><tbody>";
     (compare.rows || []).forEach(function (row) {
-      html += '<div class="cell row-label" role="rowheader">' + esc(row.label) + "</div>";
+      html += '<tr><th class="row-label" scope="row">' + esc(row.label) + "</th>";
       (row.values || ["", "", ""]).forEach(function (v) {
         if (v) {
-          html += '<div class="cell" role="cell">' + esc(v) + "</div>";
+          html += "<td>" + formatCompareValue(v) + "</td>";
         } else {
-          html +=
-            '<div class="cell" role="cell"><span class="ph-bar" aria-hidden="true"></span></div>';
+          html += '<td><span class="ph-bar" aria-hidden="true"></span></td>';
         }
       });
+      html += "</tr>";
     });
-    html += "</div>";
+    html += "</tbody></table>";
     return html;
   }
 
