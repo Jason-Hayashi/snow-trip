@@ -209,3 +209,15 @@
 - 用途：Ace Hotel 京都
 - 來源：Jason 的個人 Google Drive（jyft31-gmail-com）資料夾「Ace Hotel Kyoto」，檔名 DSCF3219.jpg。只複製到本站，未更動 Drive 上的原檔。
 - 說明：客房（窗邊座位與唱盤），無人臉。官方網站擋自動下載，改用這張。
+
+### eninaru.jpg
+- 用途：ENINARU 琵琶湖畔包棟別墅
+- 頁面：ENINARU 公式 https://eni-naru.com/
+- 圖檔：https://eni-naru.com/wp-content/themes/thema/common/images/top/mv.jpg
+- 說明：官方首頁主視覺，客廳大窗望向琵琶湖，無人。下載日期：2026-12-03。
+
+### fukudaya.jpg
+- 用途：福田屋 琵琶湖畔百年旅籠
+- 頁面：福田屋 公式 https://fukudaya.jp/
+- 圖檔：https://fukudaya.jp/_cms/wp-content/uploads/2020/07/top_pc_04.jpg
+- 說明：官方首頁輪播照片，和室開向琵琶湖夕景，無人。下載日期：2026-12-03。
