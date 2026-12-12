@@ -1,0 +1,147 @@
+/* FineDayClub 京都雪旅提案 — mobile-first, 390px column（沿用 snow-trip 的色票與字體） */
+:root{--bg:#faf8f4;--dark:#2b2620;--gold:#9a7b4f;--gold-soft:#d8c7a6;--text:#333;--muted:#6b6357;--line:#e6e0d6;--card:#fff;--notes:#f3ece0;--line-green:#06c755;--pad:22px;--max:390px;
+--serif:"Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC",serif;--sans:"Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+ul,ol{list-style:none}
+.page{width:100%;max-width:var(--max);margin:0 auto;background:var(--bg);min-height:100vh}
+@media(min-width:430px){body{background:#f0ece4}.page{box-shadow:0 0 0 1px var(--line)}}
+
+/* Hero */
+.hero{position:relative;height:300px;color:#fff;background:#3a342c}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.25),rgba(20,16,12,.7))}
+.hero-in{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;z-index:1}
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--gold-soft);margin-bottom:8px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.25}
+.hero .sub{font-size:14px;margin-top:6px;opacity:.92}
+.intro{padding:24px var(--pad) 8px;font-size:15px;color:var(--text)}
+.intro p+p{margin-top:8px}
+
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:10px var(--pad);background:rgba(250,248,244,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs a{flex:1;text-align:center;font-size:14px;padding:8px 0;border:1px solid var(--gold);border-radius:999px;color:var(--gold);background:#fff}
+.tabs a:hover{background:var(--gold);color:#fff;text-decoration:none}
+
+/* Route */
+.route{padding:34px var(--pad) 8px}
+.route+.route{border-top:8px solid var(--notes)}
+.route-no{font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.route h2{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.35;color:var(--dark);margin-top:4px}
+.route .tag{font-size:15px;color:var(--muted);margin-top:4px}
+.stay{margin-top:12px;font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.7}
+.stay b{color:var(--dark);font-weight:700}
+h3{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--dark);margin:28px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
+.why{font-size:15px}
+.notes{background:var(--notes);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px;color:var(--text)}
+.notes b{display:block;color:var(--gold);font-size:13px;margin-bottom:2px}
+
+/* Days */
+.days li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.days li:last-child{border-bottom:0}
+.d{flex:0 0 38px;height:24px;margin-top:2px;border-radius:999px;background:var(--dark);color:#fff;font-size:12px;line-height:24px;text-align:center}
+.days .body{font-size:14.5px}
+.days .body strong{display:block;font-weight:700;color:var(--dark);margin-bottom:2px}
+.links{margin-top:6px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.links a{display:inline-block;padding:3px 0}
+
+/* Highlights */
+.hl li{position:relative;padding:10px 0 10px 18px;font-size:14.5px;border-bottom:1px solid var(--line)}
+.hl li:last-child{border-bottom:0}
+.hl li::before{content:"";position:absolute;left:2px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hl b{color:var(--dark)}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.card .ph{height:140px;background:#cfc8bc}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .in{padding:14px 14px 12px}
+.card h4{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--dark);line-height:1.4}
+.card .nights{display:inline-block;margin-top:4px;font-size:12px;color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;padding:0 8px}
+.card p{font-size:14px;color:var(--muted);margin-top:8px}
+.card p.fit{color:var(--text);background:var(--notes);border-radius:8px;padding:8px 10px}
+.card p.fit b{color:var(--gold)}
+.card .maplink{margin-top:10px;font-size:14px}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-size:14px;color:var(--gold);padding:4px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ "}
+details[open] summary::before{content:"－ "}
+details ul{margin-top:6px}
+details li{font-size:13.5px;color:var(--text);padding:5px 0;border-bottom:1px solid #f0ebe2}
+details li:last-child{border-bottom:0}
+
+/* Footer */
+.next{margin-top:36px;background:var(--dark);color:#fff;padding:34px var(--pad) 44px;text-align:center}
+.next .kicker{margin-bottom:10px}
+.next h2{font-family:var(--serif);font-size:21px;line-height:1.5;font-weight:700}
+.next p{font-size:14px;color:#d9d2c6;margin-top:12px}
+.btn{display:block;margin:22px auto 0;max-width:280px;background:var(--line-green);color:#fff;font-weight:700;font-size:15px;padding:13px 16px;border-radius:999px}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.next .end{margin-top:22px;font-size:14px;color:var(--gold-soft)}
+.opt-intro{font-size:14px;color:var(--muted);margin:-2px 0 12px}
+.card .in > h4:first-child{margin-top:0}
+
+/* ===== additions for kyoto-biwa ===== */
+.hero{height:280px}
+.sub2{font-size:13px;margin-top:6px;opacity:.92}
+.top{padding:22px var(--pad) 8px}
+.top h2{font-family:var(--serif);font-size:19px;color:var(--dark);margin:22px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
+.top h2:first-child{margin-top:0}
+table.rhythm{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.rhythm th{background:var(--dark);color:#fff;font-weight:700;padding:8px 8px;text-align:left;font-size:12.5px}
+table.rhythm td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+table.rhythm td:first-child{font-weight:700;color:var(--dark);width:28%}
+table.rhythm td:nth-child(2){width:18%;white-space:nowrap}
+.bul li{position:relative;padding:8px 0 8px 18px;font-size:14.5px;border-bottom:1px solid var(--line)}
+.bul li:last-child{border-bottom:0}
+.bul li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.callout{margin:22px 0 6px;border:2px solid #b4572f;background:#fff4ec;border-radius:12px;padding:14px 14px 12px}
+.callout .ct{font-family:var(--serif);font-weight:700;color:#9a3f1a;font-size:16px;margin-bottom:8px}
+.callout li{position:relative;padding:5px 0 5px 16px;font-size:14px;color:var(--text)}
+.callout li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:#b4572f}
+.callout p{font-size:13.5px;color:var(--muted);margin-top:8px}
+.tabs2{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:10px 12px;background:rgba(250,248,244,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:14px}
+.tabs2 button{flex:1;font:inherit;font-size:12.5px;line-height:1.35;padding:8px 4px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);background:#fff;cursor:pointer}
+.tabs2 button.on{background:var(--gold);color:#fff}
+.panel{display:none;padding:6px var(--pad) 10px}
+.panel.on{display:block}
+.panel h3.sec{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--dark);margin:26px 0 8px;padding-left:10px;border-left:3px solid var(--gold)}
+.panel h3.alt{font-family:var(--sans);font-size:14px;color:var(--gold);border-left:0;padding:6px 0 0;margin:22px 0 8px;letter-spacing:.06em;border-top:1px dashed var(--gold-soft)}
+.panel p.t{font-size:14.5px;margin:8px 0}
+.card .in p.t{font-size:14px;color:var(--muted);margin-top:8px}
+.card .in p.t strong{color:var(--dark)}
+.room{margin-top:12px;border-top:1px dashed var(--gold-soft);padding-top:10px}
+.room h5{font-family:var(--serif);font-size:14.5px;color:var(--gold);line-height:1.4;margin-bottom:6px}
+.room .car{border-radius:8px}
+.car{position:relative}
+.car .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#d9d2c6}
+.car .strip::-webkit-scrollbar{display:none}
+.car .strip img{flex:0 0 100%;width:100%;height:210px;object-fit:cover;scroll-snap-align:center}
+.car .cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:1px 8px;border-radius:999px}
+.car.single .cnt{display:none}
+.ph-missing{height:120px;background:#ece6da;border:1px dashed var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted)}
+.card>.car .strip img{height:200px}
+.map{font-size:14px;margin-top:8px}
+.snow{margin:26px -8px 8px;border:2px solid #4b8fb8;border-radius:14px;background:#eef6fb;padding:6px 12px 12px}
+.snow h3.sec{border-left-color:#4b8fb8;margin-top:14px}
+.snow .card{margin-bottom:12px}
+.snow h4.sub{font-family:var(--serif);font-size:16px;color:#245d82;margin:16px 0 4px}
+.snow .subb{background:#fff;border:1px solid #cfe2ee;border-radius:10px;padding:10px 10px 6px;margin:10px 0}
+.snow .subb h5{font-family:var(--serif);font-size:15px;color:#245d82;margin-bottom:6px}
+.snow .subb p.t{font-size:14px;color:var(--text)}
+.snow ul.bul li{font-size:14px}
+.closing{margin-top:26px;background:var(--dark);color:#fff;padding:30px var(--pad) 40px;text-align:center}
+.closing h2{font-family:var(--serif);font-size:19px;margin-bottom:10px}
+.closing p{font-size:14px;color:#d9d2c6;margin-top:8px}
+.closing .end{color:var(--gold-soft);margin-top:20px}
+.card .in .car,.card .in .room .car{margin:10px -14px 0}
+.card .in .room .car{margin:6px 0 0}
+.snow .subb .car{margin:6px 0 8px}
+.snow .subb .ph-missing,.card .in .ph-missing{margin:10px 0 0}
+
