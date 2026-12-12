@@ -87,7 +87,7 @@ details li:last-child{border-bottom:0}
 .opt-intro{font-size:14px;color:var(--muted);margin:-2px 0 12px}
 .card .in > h4:first-child{margin-top:0}
 
-/* ===== additions for kyoto-biwa preview ===== */
+/* ===== additions for kyoto-biwa ===== */
 .hero{height:280px}
 .sub2{font-size:13px;margin-top:6px;opacity:.92}
 .top{padding:22px var(--pad) 8px}
@@ -128,7 +128,6 @@ table.rhythm td:nth-child(2){width:18%;white-space:nowrap}
 .ph-missing{height:120px;background:#ece6da;border:1px dashed var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted)}
 .card>.car .strip img{height:200px}
 .map{font-size:14px;margin-top:8px}
-.pend{background:#fff0c2;color:#7a5a00;border-radius:4px;padding:0 4px;font-size:.92em}
 .snow{margin:26px -8px 8px;border:2px solid #4b8fb8;border-radius:14px;background:#eef6fb;padding:6px 12px 12px}
 .snow h3.sec{border-left-color:#4b8fb8;margin-top:14px}
 .snow .card{margin-bottom:12px}
