@@ -57,17 +57,20 @@ a.place:hover{border-bottom-color:var(--gold)}
 .itin .sleep span{font-size:12px;color:var(--gold);letter-spacing:.08em;flex:0 0 auto}
 .itin .closed{margin-top:6px;font-size:12.5px;color:#8a4b2a;border-left:2px solid #b98a62;padding-left:8px}
 
-.flights .opt{border-top:1px solid var(--line);padding:14px 18px 6px}
-.flights .oh{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
-.flights .oh .no{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--dark)}
-.flights .oh .air{font-size:13.5px;color:var(--gold)}
-.flights .leg{padding:8px 0 12px}
-.flights .leg+.leg{border-top:1px dashed var(--line)}
+.flights .card{background:transparent;border:0;border-radius:0;overflow:visible;margin-top:28px}
+.flights .chead{background:var(--notes);border:1px solid var(--gold-soft);border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px 13px}
+.flights .cname{font-size:18px}
+.flights .opt{background:#fff;border:2px solid var(--dark);border-radius:16px;margin:12px 0 0;padding:14px 14px 8px}
+.flights .oh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.flights .oh .no{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--gold);background:var(--bg);border:1px solid var(--gold);border-radius:999px;padding:2px 10px;line-height:1.6}
+.flights .oh .air{font-size:15px;font-weight:700;color:var(--dark)}
+.flights .leg{padding:8px 2px 12px}
+.flights .leg+.leg{border-top:1px solid var(--line);margin-top:2px;padding-top:12px}
 .flights .lh{display:flex;justify-content:space-between;align-items:baseline}
 .flights .lh .dir{font-size:12.5px;color:var(--gold);letter-spacing:.08em}
 .flights .lh .dt{font-size:13px;color:var(--muted)}
 .flights .al{font-size:15px;font-weight:600;color:var(--dark);margin-top:2px}
-.flights .times{display:flex;align-items:flex-start;margin-top:4px}
+.flights .times{display:flex;align-items:flex-start;margin-top:8px}
 .flights .ap{flex:0 0 auto;min-width:96px}
 .flights .ap .t{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--dark);line-height:1.2;font-variant-numeric:tabular-nums}
 .flights .ap .n{font-size:13px;color:var(--text)}
