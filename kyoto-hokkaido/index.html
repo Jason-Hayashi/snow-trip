@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>京都・琵琶湖與北海道行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--dark:#2b2620;--gold:#9a7b4f;--gold-soft:#d8c7a6;--text:#333;--muted:#6b6357;--line:#e6e0d6;--card:#fff;--notes:#f3ece0;
+--serif:"Noto Serif TC","Noto Serif CJK TC",serif;--sans:"Noto Sans TC","Noto Sans CJK TC",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.shell{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg)}
+@media (min-width:560px){
+  body{background:#efeae2}
+  .shell{box-shadow:0 0 0 1px var(--line)}
+}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:5px;padding:10px 8px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(250,248,244,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(8px)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:inherit;font-size:12.5px;line-height:1.3;padding:6px 2px;min-height:44px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);background:#fff;white-space:nowrap;cursor:pointer}
+.tabs button:first-child{flex:1.3}
+.tabs button.on{background:var(--gold);color:#fff}
+.tabs button:focus-visible,.budget .exp:focus-visible,a.place:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding:28px 18px 36px}
+h1{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--dark);letter-spacing:.03em}
+.sub{font-size:13px;color:var(--muted);margin-top:4px}
+a.place{color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-soft)}
+a.place:hover{border-bottom-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:20px;overflow:hidden}
+.chead{padding:18px 18px 16px}
+.cname{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--dark);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;padding:1px 9px;letter-spacing:.05em}
+.pax{font-size:12px;color:var(--muted);margin-top:2px}
+.foot{margin-top:22px;background:var(--notes);border-radius:12px;padding:14px 16px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.foot p+p{margin-top:4px}
+
+.itin .day{margin-top:26px}
+.itin .dh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.itin .dn{font-size:12.5px;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
+.itin .dn b{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--dark);letter-spacing:0;margin-right:6px}
+.itin .dt{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--dark);margin-top:2px;line-height:1.45}
+.itin .tl{list-style:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 16px 6px}
+.itin .tl li{display:flex;gap:12px;position:relative;padding:9px 0}
+.itin .tl li .tm{flex:0 0 62px;font-size:13px;font-weight:600;color:var(--gold);padding-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.itin .tl li .bd{flex:1;position:relative;padding-left:18px;min-width:0}
+.itin .tl li .bd::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid var(--gold);z-index:1}
+.itin .tl li .bd::after{content:"";position:absolute;left:5px;top:0;bottom:-18px;width:1px;background:var(--gold-soft)}
+.itin .tl li:first-child .bd::after{top:10px}
+.itin .tl li:last-child .bd::after{bottom:auto;height:10px}
+.itin .tl .tt{font-size:14.5px;color:var(--dark);line-height:1.5}
+.itin .tl .ds{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:1px}
+.itin .tl .tag2{display:inline-block;font-size:11px;color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;padding:0 7px;margin-right:6px;vertical-align:1px}
+.itin .tl li.alt .tt{color:var(--muted)}
+.itin .sleep{display:flex;align-items:center;gap:8px;margin-top:8px;background:var(--notes);border-radius:12px;padding:10px 16px;font-size:13.5px;color:var(--dark)}
+.itin .sleep span{font-size:12px;color:var(--gold);letter-spacing:.08em;flex:0 0 auto}
+.itin .closed{margin-top:6px;font-size:12.5px;color:#8a4b2a;border-left:2px solid #b98a62;padding-left:8px}
+
+.flights .opt{border-top:1px solid var(--line);padding:14px 18px 6px}
+.flights .oh{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.flights .oh .no{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--dark)}
+.flights .oh .air{font-size:13.5px;color:var(--gold)}
+.flights .leg{padding:8px 0 12px}
+.flights .leg+.leg{border-top:1px dashed var(--line)}
+.flights .lh{display:flex;justify-content:space-between;align-items:baseline}
+.flights .lh .dir{font-size:12.5px;color:var(--gold);letter-spacing:.08em}
+.flights .lh .dt{font-size:13px;color:var(--muted)}
+.flights .al{font-size:15px;font-weight:600;color:var(--dark);margin-top:2px}
+.flights .times{display:flex;align-items:flex-start;margin-top:4px}
+.flights .ap{flex:0 0 auto;min-width:96px}
+.flights .ap .t{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--dark);line-height:1.2;font-variant-numeric:tabular-nums}
+.flights .ap .n{font-size:13px;color:var(--text)}
+.flights .ap.arr{text-align:right}
+.flights .mid{flex:1;display:flex;align-items:center;padding:14px 10px 0;min-width:28px}
+.flights .mid s{flex:1;height:1px;background:var(--gold-soft);text-decoration:none}
+.flights .mid b{width:7px;height:7px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);transform:rotate(45deg);margin-left:-2px}
+
+.budget .totals{display:flex;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.budget .tot{flex:1;min-width:0}
+.budget .tot+.tot{border-left:1px solid var(--line);padding-left:16px}
+.budget .tl{font-size:12.5px;color:var(--gold);letter-spacing:.06em}
+.budget .tn{font-size:12.5px;color:var(--muted);margin-right:3px}
+.budget .tv{font-family:var(--serif);font-weight:700;font-size:27px;color:var(--dark);letter-spacing:.01em;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.budget .tnote{font-size:12px;color:var(--muted);margin-top:10px}
+.budget .rows{border-top:1px solid var(--line)}
+.budget .row{padding:12px 18px;border-bottom:1px solid var(--line)}
+.budget .row:last-child{border-bottom:0}
+.budget .rl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.budget .rl .k{font-size:14.5px;font-weight:600;color:var(--dark)}
+.budget .rl .v{font-size:15px;font-weight:600;color:var(--dark);white-space:nowrap;font-variant-numeric:tabular-nums}
+.budget .rc{font-size:13px;color:var(--muted);margin-top:1px}
+.budget .hotels{list-style:none;margin-top:8px;background:var(--bg);border-radius:10px;padding:4px 12px}
+.budget .hotels li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.budget .hotels li:last-child{border-bottom:0}
+.budget .hn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.budget .hn b{font-weight:600;font-size:13.5px;color:var(--dark)}
+.budget .hn span{font-size:12.5px;color:var(--gold);white-space:nowrap}
+.budget .hr{font-size:12.5px;color:var(--muted);line-height:1.55}
+.budget .exp{width:100%;border:0;border-top:1px dashed var(--gold-soft);margin-top:9px;padding:8px 0 0;display:flex;justify-content:space-between;align-items:center;font-family:inherit;font-size:13px;color:var(--gold);background:transparent;cursor:pointer;text-align:left}
+.budget .exp i{font-style:normal;width:8px;height:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);margin:0 4px 3px 0}
+.budget .exp.open i{transform:rotate(-135deg);margin:4px 4px 0 0}
+.budget .car{display:none;margin-top:10px;background:var(--bg);border-radius:10px;padding:10px 12px 12px}
+.budget .car.open{display:block}
+.budget .car .ci{font-size:13px;color:var(--dark)}
+.budget .days{list-style:none;margin-top:6px}
+.budget .days li{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.5}
+.budget .days li:last-child{border-bottom:0}
+.budget .days .d{flex:0 0 38px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.budget .days .rt{color:var(--dark)}
+.budget .days .use{display:block;font-size:12.5px;color:var(--muted)}
+.budget .days li.off .rt{color:var(--muted)}
+.budget .car .toll{font-size:12.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="tabs" role="tablist" aria-label="頁面">
+  <button type="button" class="on" role="tab" id="tab-kyoto" aria-selected="true" aria-controls="panel-kyoto" data-t="kyoto">京都・琵琶湖<br>行程</button>
+  <button type="button" role="tab" id="tab-hokkaido" aria-selected="false" aria-controls="panel-hokkaido" data-t="hokkaido">北海道<br>行程</button>
+  <button type="button" role="tab" id="tab-flights" aria-selected="false" aria-controls="panel-flights" data-t="flights">航班</button>
+  <button type="button" role="tab" id="tab-budget" aria-selected="false" aria-controls="panel-budget" data-t="budget">預算</button>
+</nav>
+
+<main class="panel itin" id="panel-kyoto" role="tabpanel" aria-labelledby="tab-kyoto">
+<h1>京都・琵琶湖行程</h1>
+<p class="sub">2 大 1 小，1/26（二）至 1/31（日），6 天 5 晚</p>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 1</b>1/26（二）</div></div>
+  <div class="dt">抵達<a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西</a>、入住<a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a></div>
+  <ul class="tl">
+    <li><div class="tm">08:05</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園</a>出發</div><div class="ds">華航 CI156，商務艙</div></div></li>
+    <li><div class="tm">11:35</div><div class="bd"><div class="tt">抵達<a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div></li>
+    <li><div class="tm">12:30</div><div class="bd"><div class="tt">午餐</div><div class="ds"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a>第 1 航廈</div></div></li>
+    <li><div class="tm">13:15</div><div class="bd"><div class="tt">包車前往<a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a></div></div></li>
+    <li><div class="tm">15:00</div><div class="bd"><div class="tt">入住<a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a></div></div></li>
+    <li><div class="tm">15:15</div><div class="bd"><div class="tt">房間休息，孩子補眠</div></div></li>
+    <li><div class="tm">17:30</div><div class="bd"><div class="tt">晚餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=KURO%20KYOTO%2C%20366%20Yasaka%20Kamimachi%2C%20Higashiyama%2C%20Kyoto" target="_blank" rel="noopener">KURO KYOTO</a></div><div class="ds">和食，有兒童餐</div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a>（1 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 2</b>1/27（三）</div></div>
+  <div class="dt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Ukimido%20Mangetsuji%2C%20Otsu" target="_blank" rel="noopener">浮御堂</a>、<a class="place" href="https://www.google.com/maps/search/?api=1&query=Shirahige%20Shrine%2C%20Takashima%2C%20Shiga" target="_blank" rel="noopener">白鬚神社</a>、入住 <a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a></div>
+  <ul class="tl">
+    <li><div class="tm">09:00</div><div class="bd"><div class="tt">從<a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a>出發</div><div class="ds">包車前往<a class="place" href="https://www.google.com/maps/search/?api=1&query=Ukimido%20Mangetsuji%2C%20Otsu" target="_blank" rel="noopener">浮御堂</a></div></div></li>
+    <li><div class="tm">10:15</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Ukimido%20Mangetsuji%2C%20Otsu" target="_blank" rel="noopener">浮御堂</a></div></div></li>
+    <li><div class="tm">10:45</div><div class="bd"><div class="tt">包車前往<a class="place" href="https://www.google.com/maps/search/?api=1&query=Shirahige%20Shrine%2C%20Takashima%2C%20Shiga" target="_blank" rel="noopener">白鬚神社</a></div></div></li>
+    <li><div class="tm">11:35</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Shirahige%20Shrine%2C%20Takashima%2C%20Shiga" target="_blank" rel="noopener">白鬚神社</a></div><div class="ds">在觀景台拍照</div></div></li>
+    <li><div class="tm">12:20</div><div class="bd"><div class="tt">午餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Kaze%20to%20Umi%2C%20395-1%20Ukawa%2C%20Takashima%2C%20Shiga" target="_blank" rel="noopener">Kaze to Umi</a></div><div class="ds">和食定食</div></div></li>
+    <li><div class="tm">15:00</div><div class="bd"><div class="tt">入住 <a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a></div><div class="ds">晚餐涮涮鍋</div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a>（第 1 晚，共 2 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 3</b>1/28（四）</div></div>
+  <div class="dt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Biwako%20Valley%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">琵琶湖 Valley</a> 玩雪</div>
+  <ul class="tl">
+    <li><div class="tm">09:00</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Biwako%20Valley%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">琵琶湖 Valley</a></div><div class="ds">搭纜車上山，玩雪橇和雪地，山頂午餐</div></div></li>
+    <li><div class="tm">下午</div><div class="bd"><div class="tt">回 <a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a> 午睡、桑拿</div></div></li>
+    <li class="alt"><div class="tm"></div><div class="bd"><div class="tt"><span class="tag2">備案</span><a class="place" href="https://www.google.com/maps/search/?api=1&query=Hakodateyama%20Ski%20Resort%2C%20Takashima%2C%20Shiga" target="_blank" rel="noopener">箱館山</a></div><div class="ds">玩雪橇和雪地</div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a>（第 2 晚，共 2 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 4</b>1/29（五）</div></div>
+  <div class="dt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kyoto%20Aquarium" target="_blank" rel="noopener">京都水族館</a>、入住 <a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI</a></div>
+  <ul class="tl">
+    <li><div class="tm">10:00</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a> 退房</div></div></li>
+    <li><div class="tm">11:15</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kyoto%20Aquarium" target="_blank" rel="noopener">京都水族館</a></div><div class="ds">包車前往</div></div></li>
+    <li><div class="tm">13:15</div><div class="bd"><div class="tt">午餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Umekoji%20Park%2C%20Kyoto" target="_blank" rel="noopener">梅小路公園咖啡</a></div><div class="ds">咖哩、烏龍麵、披薩</div></div></li>
+    <li><div class="tm">14:45</div><div class="bd"><div class="tt">入住 <a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI KYOTO</a></div></div></li>
+    <li><div class="tm">15:00</div><div class="bd"><div class="tt">房間休息，孩子午睡</div></div></li>
+    <li class="alt"><div class="tm"></div><div class="bd"><div class="tt"><span class="tag2">備案</span><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kyoto%20Railway%20Museum" target="_blank" rel="noopener">京都鐵道博物館</a></div></div></li>
+    <li class="alt"><div class="tm"></div><div class="bd"><div class="tt"><span class="tag2">備案</span><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kyoto%20Municipal%20Science%20Center%20for%20Youth%2C%20Fukakusa%2C%20Kyoto" target="_blank" rel="noopener">京都市青少年科學中心</a></div><div class="ds">室內，有幼兒區</div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI KYOTO</a>（第 1 晚，共 2 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 5</b>1/30（六）</div></div>
+  <div class="dt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=teamLab%20Biovortex%20Kyoto" target="_blank" rel="noopener">teamLab</a>、<a class="place" href="https://www.google.com/maps/search/?api=1&query=Nijo%20Castle%2C%20Kyoto" target="_blank" rel="noopener">二條城</a></div>
+  <ul class="tl">
+    <li><div class="tm">09:30</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=teamLab%20Biovortex%20Kyoto" target="_blank" rel="noopener">teamLab Biovortex</a></div><div class="ds">包車前往</div></div></li>
+    <li><div class="tm">12:00</div><div class="bd"><div class="tt">午餐</div><div class="ds"><a class="place" href="https://www.google.com/maps/search/?api=1&query=teamLab%20Biovortex%20Kyoto" target="_blank" rel="noopener">teamLab</a> 或<a class="place" href="https://www.google.com/maps/search/?api=1&query=Kyoto%20Station" target="_blank" rel="noopener">京都車站</a>附近</div></div></li>
+    <li><div class="tm">13:00</div><div class="bd"><div class="tt">回飯店，孩子午睡</div></div></li>
+    <li><div class="tm">15:15</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Nijo%20Castle%2C%20Kyoto" target="_blank" rel="noopener">二條城</a></div><div class="ds">包車前往</div></div></li>
+    <li><div class="tm">17:00</div><div class="bd"><div class="tt">晚餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Kizakura%20Kappa%20Country%2C%20Fushimi%2C%20Kyoto" target="_blank" rel="noopener">伏見黃櫻酒場</a></div><div class="ds">包車前往</div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI KYOTO</a>（第 2 晚，共 2 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 6</b>1/31（日）</div></div>
+  <div class="dt">返回台灣</div>
+  <ul class="tl">
+    <li><div class="tm">08:45</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI</a> 出發</div><div class="ds">包車前往<a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div></li>
+    <li><div class="tm">12:45</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a>出發</div><div class="ds">華航 CI157，返回<a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園</a></div></div></li>
+    <li><div class="tm">15:00</div><div class="bd"><div class="tt">抵達<a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div></li>
+  </ul>
+  <div class="sleep"><span>當晚</span><div>返抵台灣</div></div>
+</section>
+</main>
+
+<main class="panel itin" id="panel-hokkaido" role="tabpanel" aria-labelledby="tab-hokkaido" hidden>
+<h1>北海道行程</h1>
+<p class="sub">2 大 1 小，1/26（二）至 1/30（六）</p>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 1</b>1/26（二）</div></div>
+  <div class="dt">抵達<a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲</a>、入住 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20Tomamu%2C%20Shimukappu" target="_blank" rel="noopener">Tomamu</a></div>
+  <ul class="tl">
+    <li><div class="tm">08:35</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園</a>出發</div><div class="ds">華航 CI130</div></div></li>
+    <li><div class="tm">13:15</div><div class="bd"><div class="tt">抵達<a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div></li>
+    <li><div class="tm">15:00</div><div class="bd"><div class="tt">包車前往 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20Tomamu%2C%20Shimukappu" target="_blank" rel="noopener">Tomamu</a></div></div></li>
+    <li><div class="tm">17:00</div><div class="bd"><div class="tt">入住 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20RISONARE%20Tomamu" target="_blank" rel="noopener">RISONARE Tomamu</a></div></div></li>
+    <li><div class="tm"></div><div class="bd"><div class="tt">晚餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Forest%20Restaurant%20Nininupuri%2C%20Tomamu" target="_blank" rel="noopener">Ninupuri 森林餐廳</a></div><div class="ds">自助餐</div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20RISONARE%20Tomamu" target="_blank" rel="noopener">RISONARE Tomamu</a>（第 1 晚，共 3 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 2</b>1/27（三）</div></div>
+  <div class="dt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Tomamu%20Unkai%20Terrace" target="_blank" rel="noopener">雲海纜車</a>、<a class="place" href="https://www.google.com/maps/search/?api=1&query=Mina-Mina%20Beach%2C%20Tomamu" target="_blank" rel="noopener">室內海灘</a>、<a class="place" href="https://www.google.com/maps/search/?api=1&query=Ice%20Village%2C%20Tomamu" target="_blank" rel="noopener">冰之村</a></div>
+  <ul class="tl">
+    <li><div class="tm">09:00</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Tomamu%20Ropeway" target="_blank" rel="noopener">雲海纜車</a>、<a class="place" href="https://www.google.com/maps/search/?api=1&query=Tomamu%20Unkai%20Terrace" target="_blank" rel="noopener">霧凇平台</a></div></div></li>
+    <li><div class="tm"></div><div class="bd"><div class="tt">午餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=GARAKU%20Tomamu" target="_blank" rel="noopener">GARAKU 湯咖哩</a></div></div></li>
+    <li><div class="tm">15:15</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Mina-Mina%20Beach%2C%20Tomamu" target="_blank" rel="noopener">Mina-Mina Beach 室內海灘</a></div></div></li>
+    <li><div class="tm">18:45</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Ice%20Village%2C%20Tomamu" target="_blank" rel="noopener">冰之村</a></div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20RISONARE%20Tomamu" target="_blank" rel="noopener">RISONARE Tomamu</a>（第 2 晚，共 3 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 3</b>1/28（四）</div></div>
+  <div class="dt">托兒與滑雪、<a class="place" href="https://www.google.com/maps/search/?api=1&query=Tomamu%20Ski%20Resort" target="_blank" rel="noopener">雪橇公園</a></div>
+  <ul class="tl">
+    <li><div class="tm">10:00</div><div class="bd"><div class="tt">孩子去 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Shittan%20Childcare%20Tomamu%2C%20The%20Tower" target="_blank" rel="noopener">Shittan 托兒所</a></div></div></li>
+    <li><div class="tm">10:00</div><div class="bd"><div class="tt">爸爸媽媽<a class="place" href="https://www.google.com/maps/search/?api=1&query=Tomamu%20Ski%20Resort" target="_blank" rel="noopener">滑雪</a></div></div></li>
+    <li><div class="tm">15:30</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Tomamu%20Ski%20Resort" target="_blank" rel="noopener">雪橇公園</a></div></div></li>
+    <li><div class="tm"></div><div class="bd"><div class="tt">晚餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=OTTO%20SETTE%20TOMAMU" target="_blank" rel="noopener">OTTO SETTE</a></div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20RISONARE%20Tomamu" target="_blank" rel="noopener">RISONARE Tomamu</a>（第 3 晚，共 3 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 4</b>1/29（五）</div></div>
+  <div class="dt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Shiraoi%2C%20Hokkaido" target="_blank" rel="noopener">白老</a>、入住<a class="place" href="https://www.google.com/maps/search/?api=1&query=Lake%20Toya%2C%20Toyako%2C%20Hokkaido" target="_blank" rel="noopener">洞爺湖</a> <a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Windsor%20Hotel%20Toya%2C%20Toyako" target="_blank" rel="noopener">Windsor</a></div>
+  <ul class="tl">
+    <li><div class="tm">10:45</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20RISONARE%20Tomamu" target="_blank" rel="noopener">RISONARE Tomamu</a> 退房</div><div class="ds">包車前往<a class="place" href="https://www.google.com/maps/search/?api=1&query=Shiraoi%2C%20Hokkaido" target="_blank" rel="noopener">白老</a></div></div></li>
+    <li><div class="tm">12:45</div><div class="bd"><div class="tt">午餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Tokuju%20Farm%20Restaurant%20KANTO%2C%2014-3%20Morino%2C%20Shiraoi" target="_blank" rel="noopener">白老德壽農場 KANTO</a></div></div></li>
+    <li><div class="tm">15:15</div><div class="bd"><div class="tt">入住 <a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Windsor%20Hotel%20Toya%2C%20Toyako" target="_blank" rel="noopener">Windsor 洞爺</a></div></div></li>
+    <li><div class="tm"></div><div class="bd"><div class="tt">晚餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Windsor%20Hotel%20Toya%2C%20Toyako" target="_blank" rel="noopener">11 樓餐廳</a></div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Windsor%20Hotel%20Toya%2C%20Toyako" target="_blank" rel="noopener">Windsor 洞爺</a>（第 1 晚，共 2 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 5</b>1/30（六）</div></div>
+  <div class="dt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Showa-Shinzan%2C%20Sobetsu%2C%20Hokkaido" target="_blank" rel="noopener">昭和新山</a>、飯店玩雪</div>
+  <ul class="tl">
+    <li><div class="tm">09:45</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Showa-Shinzan%2C%20Sobetsu%2C%20Hokkaido" target="_blank" rel="noopener">昭和新山</a>和<a class="place" href="https://www.google.com/maps/search/?api=1&query=Showa-Shinzan%20Bear%20Park%2C%20Sobetsu%2C%20Hokkaido" target="_blank" rel="noopener">熊牧場</a></div><div class="ds">包車前往</div></div></li>
+    <li><div class="tm">12:00</div><div class="bd"><div class="tt">午餐 <a class="place" href="https://www.google.com/maps/search/?api=1&query=CIEL%20et%20NUAGE%2C%20The%20Windsor%20Hotel%20Toya" target="_blank" rel="noopener">CIEL et NUAGE</a></div></div></li>
+    <li><div class="tm">15:30</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Windsor%20Snow%20Village%2C%20The%20Windsor%20Hotel%20Toya" target="_blank" rel="noopener">Windsor Snow Village</a> 玩雪橇</div></div></li>
+    <li><div class="tm"></div><div class="bd"><div class="tt">晚餐 11 樓鐵板燒 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Windsor%20Out%20of%20Africa%2C%20The%20Windsor%20Hotel%20Toya" target="_blank" rel="noopener">Out of Africa</a></div></div></li>
+  </ul>
+  <div class="sleep"><span>住宿</span><div><a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Windsor%20Hotel%20Toya%2C%20Toyako" target="_blank" rel="noopener">Windsor 洞爺</a>（第 2 晚，共 2 晚）</div></div>
+</section>
+
+<section class="day">
+  <div class="dh"><div class="dn"><b>Day 6</b>1/30（六）</div></div>
+  <div class="dt">返回台灣</div>
+  <ul class="tl">
+    <li><div class="tm">09:30</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Windsor%20Hotel%20Toya%2C%20Toyako" target="_blank" rel="noopener">Windsor</a> 出發</div><div class="ds">包車前往<a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div></li>
+    <li><div class="tm">約 11:30</div><div class="bd"><div class="tt">抵達<a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div></li>
+    <li><div class="tm">15:20</div><div class="bd"><div class="tt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a>出發</div><div class="ds">星宇 JX851，商務艙，返回<a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園</a></div></div></li>
+    <li><div class="tm">19:05</div><div class="bd"><div class="tt">抵達<a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div></li>
+  </ul>
+  <div class="sleep"><span>當晚</span><div>返抵台灣</div></div>
+</section>
+</main>
+
+<main class="panel flights" id="panel-flights" role="tabpanel" aria-labelledby="tab-flights" hidden>
+<h1>建議航班</h1>
+<p class="sub">2 大 1 小，直飛，時間為當地時間</p>
+
+<section class="card">
+  <div class="chead"><div class="cname">京都・琵琶湖</div><div class="pax"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園</a>往返<a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西</a>，1/26（二）去、1/31（日）回</div></div>
+  <div class="opt">
+    <div class="oh"><span class="no">選項一</span><span class="air">華航</span></div>
+    <div class="leg">
+      <div class="lh"><span class="dir">去程</span><span class="dt">1/26（二）</span></div>
+      <div class="al">CI156</div>
+      <div class="times">
+        <div class="ap"><div class="t">08:05</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">11:35</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div>
+      </div>
+    </div>
+    <div class="leg">
+      <div class="lh"><span class="dir">回程</span><span class="dt">1/31（日）</span></div>
+      <div class="al">CI153</div>
+      <div class="times">
+        <div class="ap"><div class="t">14:30</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">16:50</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="opt">
+    <div class="oh"><span class="no">選項二</span><span class="air">長榮</span></div>
+    <div class="leg">
+      <div class="lh"><span class="dir">去程</span><span class="dt">1/26（二）</span></div>
+      <div class="al">BR130</div>
+      <div class="times">
+        <div class="ap"><div class="t">13:30</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">16:55</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div>
+      </div>
+    </div>
+    <div class="leg">
+      <div class="lh"><span class="dir">回程</span><span class="dt">1/31（日）</span></div>
+      <div class="al">BR177</div>
+      <div class="times">
+        <div class="ap"><div class="t">10:55</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">13:10</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="opt">
+    <div class="oh"><span class="no">選項三</span><span class="air">星宇</span></div>
+    <div class="leg">
+      <div class="lh"><span class="dir">去程</span><span class="dt">1/26（二）</span></div>
+      <div class="al">JX822</div>
+      <div class="times">
+        <div class="ap"><div class="t">09:20</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">12:50</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div>
+      </div>
+    </div>
+    <div class="leg">
+      <div class="lh"><span class="dir">回程</span><span class="dt">1/31（日）</span></div>
+      <div class="al">JX825</div>
+      <div class="times">
+        <div class="ap"><div class="t">20:10</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">22:30</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="chead"><div class="cname">北海道</div><div class="pax"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園</a>往返<a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲</a>，1/26（二）去、1/31（日）回</div></div>
+  <div class="opt">
+    <div class="oh"><span class="no">選項一</span><span class="air">華航</span></div>
+    <div class="leg">
+      <div class="lh"><span class="dir">去程</span><span class="dt">1/26（二）</span></div>
+      <div class="al">CI130</div>
+      <div class="times">
+        <div class="ap"><div class="t">08:35</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">13:20</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div>
+      </div>
+    </div>
+    <div class="leg">
+      <div class="lh"><span class="dir">回程</span><span class="dt">1/31（日）</span></div>
+      <div class="al">CI131</div>
+      <div class="times">
+        <div class="ap"><div class="t">14:40</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">18:15</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="opt">
+    <div class="oh"><span class="no">選項二</span><span class="air">長榮</span></div>
+    <div class="leg">
+      <div class="lh"><span class="dir">去程</span><span class="dt">1/26（二）</span></div>
+      <div class="al">BR116</div>
+      <div class="times">
+        <div class="ap"><div class="t">09:30</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">14:05</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div>
+      </div>
+    </div>
+    <div class="leg">
+      <div class="lh"><span class="dir">回程</span><span class="dt">1/31（日）</span></div>
+      <div class="al">BR165</div>
+      <div class="times">
+        <div class="ap"><div class="t">12:10</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">16:05</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="opt">
+    <div class="oh"><span class="no">選項三</span><span class="air">星宇</span></div>
+    <div class="leg">
+      <div class="lh"><span class="dir">去程</span><span class="dt">1/26（二）</span></div>
+      <div class="al">JX850</div>
+      <div class="times">
+        <div class="ap"><div class="t">09:15</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">14:05</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div>
+      </div>
+    </div>
+    <div class="leg">
+      <div class="lh"><span class="dir">回程</span><span class="dt">1/31（日）</span></div>
+      <div class="al">JX851</div>
+      <div class="times">
+        <div class="ap"><div class="t">15:20</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></div></div>
+        <div class="mid"><s></s><b></b></div>
+        <div class="ap arr"><div class="t">19:05</div><div class="n"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taiwan%20Taoyuan%20International%20Airport" target="_blank" rel="noopener">桃園機場</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  <p>以上為建議航班，座位與時刻以訂位時確認為準，<br>我們將盡快與您確認。</p>
+</div>
+</main>
+
+<main class="panel budget" id="panel-budget" role="tabpanel" aria-labelledby="tab-budget" hidden>
+<h1>兩條路線預算參考</h1>
+<p class="sub">2 大 1 小，5 晚，新台幣</p>
+
+<section class="card">
+  <div class="chead">
+    <div class="cname">京都・琵琶湖 <span class="tag">預估</span></div>
+    <div class="pax">2 大 1 小，5 晚</div>
+    <div class="totals">
+      <div class="tot"><div class="tl">含機票</div><div class="tv"><span class="tn">約</span>445,000</div></div>
+      <div class="tot"><div class="tl">不含機票</div><div class="tv"><span class="tn">約</span>312,000</div></div>
+    </div>
+    <div class="tnote">不含機票 為住宿、包車與門票</div>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="rl"><span class="k">機票</span><span class="v">約 133,000</span></div><div class="rc">華航商務艙 1/26 去、1/31 回</div></div>
+    <div class="row"><div class="rl"><span class="k">住宿</span><span class="v">約 187,000</span></div>
+      <ul class="hotels">
+        <li><div class="hn"><b><a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a></b><span>1 晚</span></div><div class="hr">Deluxe King 房</div></li>
+        <li><div class="hn"><b><a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a></b><span>2 晚</span></div><div class="hr">整棟別墅 east，167 平方公尺</div></li>
+        <li><div class="hn"><b><a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI</a></b><span>2 晚</span></div><div class="hr">Deluxe 雙床房，47 平方公尺</div></li>
+      </ul>
+    </div>
+    <div class="row"><div class="rl"><span class="k">包車</span><span class="v">約 118,000</span></div><div class="rc">共 5 天，每天 10 小時</div>
+      <button type="button" class="exp" aria-expanded="false"><span>查看用車細節</span><i></i></button>
+      <div class="car">
+        <div class="ci">Alphard 或同級車款、專屬司機、每天 10 小時</div>
+        <ul class="days">
+          <li><span class="d">1/26</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a> 到 <a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a></span><span class="use">接機，送到飯店</span></span></li>
+          <li><span class="d">1/27</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Hotel%20Seiryu%20Kyoto%20Kiyomizu%2C%20Kyoto" target="_blank" rel="noopener">青龍</a> 到 <a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a></span><span class="use">換飯店移動</span></span></li>
+          <li><span class="d">1/28</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a> 往返 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Biwako%20Valley%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">琵琶湖 Valley 滑雪場</a></span><span class="use">滑雪日往返</span></span></li>
+          <li><span class="d">1/29</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=ENINARU%2C%20622%20Minamihira%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">ENINARU</a> 到 <a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI</a></span><span class="use">換飯店移動</span></span></li>
+          <li class="off"><span class="d">1/30</span><span><span class="rt">不用車</span><span class="use">自由活動</span></span></li>
+          <li><span class="d">1/31</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=HOTEL%20THE%20MITSUI%20KYOTO" target="_blank" rel="noopener">THE MITSUI</a> 到 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Kansai%20International%20Airport" target="_blank" rel="noopener">關西機場</a></span><span class="use">送機</span></span></li>
+        </ul>
+        <div class="toll">高速公路與停車費依實際另計。</div>
+      </div>
+    </div>
+    <div class="row"><div class="rl"><span class="k">門票與住宿稅</span><span class="v">約 7,000</span></div><div class="rc"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Biwako%20Valley%2C%20Otsu%2C%20Shiga" target="_blank" rel="noopener">琵琶湖 Valley 滑雪場</a>門票與住宿稅</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="chead">
+    <div class="cname">北海道 <span class="tag">預估</span></div>
+    <div class="pax">2 大 1 小，5 晚</div>
+    <div class="totals">
+      <div class="tot"><div class="tl">含機票</div><div class="tv"><span class="tn">約</span>399,000</div></div>
+      <div class="tot"><div class="tl">不含機票</div><div class="tv"><span class="tn">約</span>178,000</div></div>
+    </div>
+    <div class="tnote">不含機票 為住宿、包車與門票</div>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="rl"><span class="k">機票</span><span class="v">約 221,000</span></div><div class="rc">星宇商務艙 1/26 去、1/30 回</div></div>
+    <div class="row"><div class="rl"><span class="k">住宿</span><span class="v">約 104,000</span></div>
+      <ul class="hotels">
+        <li><div class="hn"><b><a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20RISONARE%20Tomamu" target="_blank" rel="noopener">RISONARE Tomamu</a></b><span>3 晚</span></div><div class="hr">套房，100 平方公尺以上<br>附私人桑拿與展望按摩浴缸</div></li>
+        <li><div class="hn"><b><a class="place" href="https://www.google.com/maps/search/?api=1&query=The%20Windsor%20Hotel%20Toya%2C%20Toyako" target="_blank" rel="noopener">Windsor 洞爺</a></b><span>2 晚</span></div><div class="hr">Premium 雙床房（海側），40 平方公尺</div></li>
+      </ul>
+    </div>
+    <div class="row"><div class="rl"><span class="k">包車</span><span class="v">約 66,000</span></div><div class="rc">共 3 天，每天 10 小時</div>
+      <button type="button" class="exp" aria-expanded="false"><span>查看用車細節</span><i></i></button>
+      <div class="car">
+        <div class="ci">Alphard 或同級車款、專屬司機、每天 10 小時</div>
+        <ul class="days">
+          <li><span class="d">1/26</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a> 到 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20Tomamu%2C%20Shimukappu" target="_blank" rel="noopener">Tomamu</a></span><span class="use">接機，送到飯店</span></span></li>
+          <li><span class="d">1/29</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Hoshino%20Resorts%20Tomamu%2C%20Shimukappu" target="_blank" rel="noopener">Tomamu</a> 到 <a class="place" href="https://www.google.com/maps/search/?api=1&query=Lake%20Toya%2C%20Toyako%2C%20Hokkaido" target="_blank" rel="noopener">洞爺湖</a></span><span class="use">換飯店移動</span></span></li>
+          <li><span class="d">1/30</span><span><span class="rt"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Lake%20Toya%2C%20Toyako%2C%20Hokkaido" target="_blank" rel="noopener">洞爺湖</a> 到 <a class="place" href="https://www.google.com/maps/search/?api=1&query=New%20Chitose%20Airport" target="_blank" rel="noopener">新千歲機場</a></span><span class="use">送機</span></span></li>
+        </ul>
+        <div class="toll">高速公路與停車費依實際另計。</div>
+      </div>
+    </div>
+    <div class="row"><div class="rl"><span class="k">纜車票</span><span class="v">約 8,000</span></div><div class="rc"><a class="place" href="https://www.google.com/maps/search/?api=1&query=Tomamu%20Ropeway" target="_blank" rel="noopener">Tomamu 雪場纜車</a></div></div>
+  </div>
+</section>
+
+<div class="foot">
+  <p>以上金額皆已含服務費。</p>
+  <p>旺季價格與空位變動較大，<br>最終以與當地確認的金額為準。</p>
+  <p>北海道包車尚待車行報價，我們將盡快與您確認。</p>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  function show(id) {
+    panels.forEach(function (panel) {
+      var on = panel.id === "panel-" + id;
+      panel.hidden = !on;
+    });
+    buttons.forEach(function (button) {
+      var on = button.getAttribute("data-t") === id;
+      button.classList.toggle("on", on);
+      button.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      show(button.getAttribute("data-t"));
+    });
+  });
+  document.querySelectorAll(".exp").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var car = button.nextElementSibling;
+      var open = !car.classList.contains("open");
+      car.classList.toggle("open", open);
+      button.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+})();
+</script>
+</body>
+</html>
